@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-season="winter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="VORTEX — игровая вселенная">
+  <title>VORTEX — Gaming Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="VORTEX">
+        <span class="brand-mark">V</span>
+        <span>VORTEX</span>
+      </a>
+      <div class="header-actions">
+        <div class="mode-switch">
+          <button class="mode-button active" data-mode="demo">DEMO</button>
+          <button class="mode-button" data-mode="real">REAL</button>
+        </div>
+        <button class="season-button" id="seasonButton">❄ <span>ЗИМА</span></button>
+        <button class="profile-button" id="profileButton" aria-label="Профиль">👤</button>
+      </div>
+    </header>
+
+    <main id="app">
+      <section class="welcome-section">
+        <div class="welcome-copy">
+          <span class="eyebrow">WELCOME TO VORTEX</span>
+          <h1>Твоя игровая<br><span>вселенная.</span></h1>
+          <p>Играй, собирай коллекции и открывай новые возможности.</p>
+        </div>
+        <div class="hero-orb" aria-hidden="true">
+          <span class="hero-ring hero-ring-one"></span>
+          <span class="hero-ring hero-ring-two"></span>
+          <span class="hero-v">V</span>
+        </div>
+      </section>
+
+      <section class="balance-card">
+        <div>
+          <span class="muted-label">ТВОЙ БАЛАНС</span>
+          <div class="balance-value"><span id="balanceValue">10 000</span><small>⭐</small></div>
+          <span class="balance-caption" id="balanceCaption">Виртуальные DEMO-очки</span>
+        </div>
+        <button class="bonus-button" id="getBonusButton">Забрать бонус <span>＋</span></button>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <span class="eyebrow">CHOOSE YOUR GAME</span>
+          <h2>Игры</h2>
+        </div>
+        <span class="game-count">14 ИГР</span>
+      </section>
+
+      <section class="games-grid" id="gamesGrid">
+        <button class="game-card game-gift" data-game="gift-merge"><span class="game-art">🎁</span><span class="game-info"><strong>Gift Merge</strong><small>Объединяй подарки</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-upgrade" data-game="upgrade"><span class="game-art">💎</span><span class="game-info"><strong>Upgrade</strong><small>Улучшай предметы</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-road" data-game="road" ><span class="game-art">🏁</span><span class="game-info"><strong>Road Challenge</strong><small>Проверь реакцию</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-ocean" data-game="ocean"><span class="game-art">🌊</span><span class="game-info"><strong>Ocean Quest</strong><small>Морское приключение</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-plinko" data-game="plinko"><span class="game-art">🔵</span><span class="game-info"><strong>Plinko Puzzle</strong><small>Головоломка</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-mine" data-game="minefield"><span class="game-art">🧩</span><span class="game-info"><strong>Minefield</strong><small>Найди безопасный путь</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-cards" data-game="cards"><span class="game-art">🃏</span><span class="game-info"><strong>Card Master</strong><small>Карточная стратегия</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-snow" data-game="snowball"><span class="game-art">❄️</span><span class="game-info"><strong>Snowball</strong><small>Зимнее испытание</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-space" data-game="space"><span class="game-art">🚀</span><span class="game-info"><strong>Space Shooter</strong><small>Космическая миссия</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-racing" data-game="racing"><span class="game-art">🏎️</span><span class="game-info"><strong>Street Racing</strong><small>Городская гонка</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-tower" data-game="tower"><span class="game-art">🏗️</span><span class="game-info"><strong>Tower Build</strong><small>Построй башню</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-memory" data-game="memory"><span class="game-art">🧠</span><span class="game-info"><strong>Memory</strong><small>Тренируй память</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-run" data-game="run"><span class="game-art">⚡</span><span class="game-info"><strong>Vortex Run</strong><small>Бесконечный забег</small></span><span class="game-arrow">↗</span></button>
+        <button class="game-card game-crystal" data-game="crystal"><span class="game-art">💠</span><span class="game-info"><strong>Crystal Match</strong><small>Соединяй кристаллы</small></span><span class="game-arrow">↗</span></button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-button active" data-tab="games"><span>🎮</span><small>Игры</small></button>
+      <button class="nav-button" data-tab="cases"><span>🎁</span><small>Коллекция</small></button>
+      <button class="nav-button" data-tab="tasks"><span>✓</span><small>Задания</small></button>
+      <button class="nav-button" data-tab="bonuses"><span>⚡</span><small>Бонусы</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
