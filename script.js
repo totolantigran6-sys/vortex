@@ -31,17 +31,12 @@ document.addEventListener("DOMContentLoaded", () => {
     ["gift-merge", "🎁", "Gift Merge", "Объединяй подарки", "gift"],
     ["upgrade", "💎", "Upgrade", "Улучшай предметы", "upgrade"],
     ["road", "🏁", "Road Challenge", "Проверь реакцию", "road"],
-    ["ocean", "🌊", "Ocean Quest", "Морское приключение", "ocean"],
     ["plinko", "🔵", "Plinko Puzzle", "Головоломка", "plinko"],
     ["minefield", "🧩", "Minefield", "Найди безопасный путь", "mine"],
     ["cards", "🃏", "Card Master", "Карточная стратегия", "cards"],
     ["snowball", "❄️", "Snowball", "Зимнее испытание", "snow"],
     ["space", "🚀", "Space Shooter", "Космическая миссия", "space"],
-    ["racing", "🏎️", "Street Racing", "Городская гонка", "racing"],
-    ["tower", "🏗️", "Tower Build", "Построй башню", "tower"],
-    ["memory", "🧠", "Memory", "Тренируй память", "memory"],
-    ["run", "⚡", "Vortex Run", "Бесконечный забег", "run"],
-    ["crystal", "💠", "Crystal Match", "Соединяй кристаллы", "crystal"]
+    ["tower", "🏗️", "Tower Build", "Построй башню", "tower"]
   ];
 
   const TASKS = [
@@ -685,7 +680,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="eyebrow">CHOOSE YOUR GAME</span>
           <h2>Игры</h2>
         </div>
-        <span class="game-count">14 ИГР</span>
+        <span class="game-count">${GAMES.length} ИГР</span>
       </section>
 
       <section class="games-grid" id="gamesGrid">
@@ -795,7 +790,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : `${task.reward} ⭐`;
 
       return `
-        <div class="game-card task-card">
+        <div class="game-card task-card" data-task-state="${claimed ? "claimed" : completed ? "completed" : "progress"}">
           <span class="game-art">${task.icon}</span>
 
           <span class="game-info">
@@ -810,14 +805,16 @@ document.addEventListener("DOMContentLoaded", () => {
             <small>Награда: ${rewardText}</small>
           </span>
 
-          <button
-            class="task-claim"
-            type="button"
-            data-claim-task="${task.id}"
-            ${disabled}
-          >
-            ${buttonText}
-          </button>
+          <div class="task-action-wrap">
+            <button
+              class="task-claim"
+              type="button"
+              data-claim-task="${task.id}"
+              ${disabled}
+            >
+              ${buttonText}
+            </button>
+          </div>
         </div>
       `;
     }).join("");
@@ -849,20 +846,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ${taskCards}
       </section>
     `;
-
-    // Назначаем обработчик непосредственно каждой кнопке получения награды.
-    // Кнопки создаются заново при каждом renderTasks(), поэтому старые
-    // обработчики не накапливаются и не конфликтуют с обработчиками игр.
-    $$("[data-claim-task]", elements.app).forEach(button => {
-      button.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        if (button.disabled) return;
-
-        claimTask(button.dataset.claimTask);
-      });
-    });
 
     animateScreen();
   }
@@ -1831,6 +1814,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   elements.profile?.addEventListener("click", () => {
     showToast("Профиль появится в следующем обновлении");
+  });
+
+  // Единый делегированный обработчик: кнопка остаётся рабочей и после
+  // повторной отрисовки списка заданий через innerHTML.
+  elements.app?.addEventListener("click", event => {
+    const button = event.target.closest("[data-claim-task]");
+    if (!button || !elements.app.contains(button)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (button.disabled) return;
+    claimTask(button.dataset.claimTask);
   });
 
   installRewardAnimation();
