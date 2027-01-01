@@ -1,4 +1,4 @@
-﻿
+
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
@@ -28,15 +28,15 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   const GAMES = [
-    ["gift-merge", "🎁", "Gift Merge", "Объединяй подарки", "gift"],
-    ["upgrade", "💎", "Upgrade", "Улучшай предметы", "upgrade"],
-    ["road", "🏁", "Road Challenge", "Проверь реакцию", "road"],
-    ["plinko", "🔵", "Plinko Puzzle", "Головоломка", "plinko"],
-    ["minefield", "🧩", "Minefield", "Найди безопасный путь", "mine"],
-    ["cards", "🃏", "Card Master", "Карточная стратегия", "cards"],
-    ["snowball", "❄️", "Snowball", "Зимнее испытание", "snow"],
-    ["space", "🚀", "Space Shooter", "Космическая миссия", "space"],
-    ["tower", "🏗️", "Tower Build", "Построй башню", "tower"]
+    ["gift-merge", "🎁", "Gift Merge", "Объединяй подарки", "gift", "gift-merge.webp"],
+    ["upgrade", "💎", "Upgrade", "Улучшай предметы", "upgrade", "upgrade.webp"],
+    ["road", "🏁", "Road Challenge", "Проверь реакцию", "road", "road-challenge.webp"],
+    ["ocean", "🌊", "Ocean Quest", "Морское приключение", "ocean", "ocean-quest.webp"],
+    ["plinko", "🔵", "Plinko Puzzle", "Головоломка", "plinko", "plinko-puzzle.webp"],
+    ["minefield", "🧩", "Minefield", "Найди безопасный путь", "mine", "minefield.webp"],
+    ["cards", "🃏", "Card Master", "Карточная стратегия", "cards", "card-master.webp"],
+    ["snowball", "❄️", "Snowball", "Зимнее испытание", "snow", "snowball.webp"],
+    ["tower", "🏗️", "Tower Build", "Построй башню", "tower", "tower-build.webp"]
   ];
 
   const TASKS = [
@@ -617,21 +617,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function gameCard(game) {
-    const [id, icon, name, description, theme] = game;
-    const iconThemeClass = `game-${escapeHTML(theme || id)}`;
+    const [id, icon, name, description, theme, image] = game;
+    const imageThemeClass = `game-${escapeHTML(theme || id)}`;
+    const imageName = escapeHTML(image || "");
 
     return `
       <button
-        class="game-card game-style ${iconThemeClass}"
+        class="game-card game-style ${imageThemeClass}"
         data-game="${escapeHTML(id)}"
         type="button"
+        aria-label="${escapeHTML(name)} — ${escapeHTML(description)}"
       >
-        <span class="game-art">${icon}</span>
+        <span class="game-art game-card-art" aria-hidden="true">
+          <img src="assets/games/${imageName}" alt="" loading="lazy" decoding="async">
+        </span>
         <span class="game-info">
           <strong>${escapeHTML(name)}</strong>
           <small>${escapeHTML(description)}</small>
         </span>
-        <span class="game-arrow">↗</span>
+        <span class="game-arrow" aria-hidden="true">↗</span>
       </button>
     `;
   }
